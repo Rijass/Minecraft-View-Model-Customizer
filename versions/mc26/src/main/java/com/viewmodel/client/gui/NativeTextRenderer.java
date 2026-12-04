@@ -2,21 +2,23 @@ package com.viewmodel.client.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
-import org.joml.Matrix4f;
 
 final class NativeTextRenderer {
-    private static final int FULL_BRIGHT = 0xF000F0;
     private static final FontDescription.Resource UI_FONT = new FontDescription.Resource(
         Identifier.fromNamespaceAndPath("viewmodel", "ui"));
     private static final FontDescription.Resource UI_FONT_SMALL = new FontDescription.Resource(
         Identifier.fromNamespaceAndPath("viewmodel", "ui_small"));
 
     private final Font font = Minecraft.getInstance().font;
-    private final MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+    private final GuiGraphicsExtractor graphics;
+
+    NativeTextRenderer(GuiGraphicsExtractor graphics) {
+        this.graphics = graphics;
+    }
 
     void textLeft(String text, float x, float centerY, float size, int color) {
         draw(text, x, centerY, size, color, 0);
@@ -40,12 +42,12 @@ final class NativeTextRenderer {
             default -> anchorX;
         };
         float y = centerY - font.lineHeight / 2f;
-        Matrix4f matrix = new Matrix4f().translation(0, 0, -11000);
-        font.drawInBatch(styled, x, y, color, false, matrix, buffers,
-            Font.DisplayMode.NORMAL, 0, FULL_BRIGHT);
-    }
-
-    void flush() {
-        buffers.endBatch();
+        graphics.pose().pushMatrix();
+        try {
+            graphics.pose().translate(x, y);
+            graphics.text(font, styled, 0, 0, color, false);
+        } finally {
+            graphics.pose().popMatrix();
+        }
     }
 }

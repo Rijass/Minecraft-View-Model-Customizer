@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-final class UiSlider extends AbstractSliderButton implements NanoPaintable {
+final class UiSlider extends AbstractSliderButton implements EditorPaintable {
     private static final DecimalFormat FORMAT = new DecimalFormat("+0.00;-0.00");
     private final double min;
     private final double max;
@@ -33,7 +33,7 @@ final class UiSlider extends AbstractSliderButton implements NanoPaintable {
     }
 
     @Override
-    public void paint(NanoVGRenderer.Canvas canvas) {
+    public void paint(GuiCanvas canvas) {
         float trackY = getY() + getHeight() / 2f - 2;
         float knobX = (float) (getX() + value * (getWidth() - 8));
         canvas.roundedRect(getX(), trackY, getWidth(), 4, 2, UiTheme.TRACK);

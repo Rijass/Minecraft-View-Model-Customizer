@@ -6,7 +6,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-final class UiButton extends AbstractWidget implements NanoPaintable {
+final class UiButton extends AbstractWidget implements EditorPaintable {
     enum Style { PRIMARY, SECONDARY, DANGER, WIDE }
 
     private final Runnable action;
@@ -19,7 +19,7 @@ final class UiButton extends AbstractWidget implements NanoPaintable {
     }
 
     @Override
-    public void paint(NanoVGRenderer.Canvas canvas) {
+    public void paint(GuiCanvas canvas) {
         int base = switch (style) {
             case PRIMARY -> UiTheme.ACCENT_SOFT;
             case DANGER -> UiTheme.DANGER;

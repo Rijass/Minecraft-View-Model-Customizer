@@ -9,7 +9,7 @@ Client-side Fabric mod for adjusting how held items look in first person. Move, 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) and Fabric API for your Minecraft version.
 2. Download the matching mod jar:
    - `View Model Customizer-mc1.21.11-3.3.jar` for Minecraft **1.21.11**;
-   - `View Model Customizer-mc26.1.2-3.3.jar` for Minecraft **26.1.2**.
+   - `View Model Customizer-mc26.2-3.3.jar` for Minecraft **26.2**.
 3. Put it in your instance's `mods` folder and launch the game.
 
 The mod is client-side only; the server does not need to install it.
@@ -29,11 +29,11 @@ Press `V` to open the editor. The keybind can be changed in Minecraft's controls
 
 ## Features
 
-- Clean V3-style NanoVG interface with vector controls and Pixelify Sans.
+- Clean V3-style interface with vector controls and Pixelify Sans. The 26.2 build draws through Minecraft's GUI pipeline for OpenGL and Vulkan compatibility.
 - Named profiles with automatic debounced saving.
 - Per-setting and full-profile reset controls.
 - Local-axis item rotation, so Yaw, Pitch and Roll do not throw the item across the screen.
-- Separate builds for Minecraft 1.21.11 and 26.1.2.
+- Separate builds for Minecraft 1.21.11 and 26.2.
 
 ## Building
 
@@ -43,7 +43,7 @@ The 1.21.11 target uses Java 21 and Yarn mappings:
 .\gradlew.bat clean build
 ```
 
-The 26.1.2 target is a separate Java 25 project because Minecraft 26.1.2 is unobfuscated and is not binary-compatible with 1.21.11:
+The 26.2 target is a separate Java 25 project because Minecraft 26.2 is unobfuscated and is not binary-compatible with 1.21.11:
 
 ```powershell
 .\gradlew.bat -p versions\mc26 clean build

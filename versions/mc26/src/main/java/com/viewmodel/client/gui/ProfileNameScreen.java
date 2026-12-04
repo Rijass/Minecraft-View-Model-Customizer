@@ -40,11 +40,11 @@ final class ProfileNameScreen extends Screen {
 
     private void submit() {
         Component result = submitter.apply(field.getValue().trim());
-        if (result == null) minecraft.setScreen(parent);
+        if (result == null) minecraft.gui.setScreen(parent);
         else error = result.copy().withStyle(ChatFormatting.RED);
     }
 
-    @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
 
     @Override
     public boolean keyPressed(KeyEvent input) {

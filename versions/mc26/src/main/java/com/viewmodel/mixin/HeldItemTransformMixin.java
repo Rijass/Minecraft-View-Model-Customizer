@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class HeldItemTransformMixin {
-    @Inject(method = "renderArmWithItem", at = @At(value = "INVOKE",
+    @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE",
         target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", shift = At.Shift.AFTER))
     private void viewmodel$position(AbstractClientPlayer player, float tickDelta, float pitch,
                                     InteractionHand hand, float swingProgress, ItemStack stack, float equipProgress,
@@ -32,7 +32,7 @@ public abstract class HeldItemTransformMixin {
             config.getPositionY() / 100f, config.getPositionZ() / 100f);
     }
 
-    @Inject(method = "renderArmWithItem", at = @At(value = "INVOKE",
+    @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V",
         shift = At.Shift.BEFORE))
     private void viewmodel$scale(AbstractClientPlayer player, float tickDelta, float pitch,

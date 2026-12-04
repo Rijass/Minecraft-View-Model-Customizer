@@ -1,7 +1,7 @@
 package com.viewmodel.client.gui;
 
-interface NanoPaintable {
-    void paint(NanoVGRenderer.Canvas canvas);
+interface EditorPaintable {
+    void paint(GuiCanvas canvas);
 
     default void paintText(NativeTextRenderer text) {}
 }

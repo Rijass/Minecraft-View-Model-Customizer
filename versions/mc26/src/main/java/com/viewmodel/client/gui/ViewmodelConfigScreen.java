@@ -17,8 +17,7 @@ public final class ViewmodelConfigScreen extends Screen {
 
     private final Screen parent;
     private final ViewModelProfileManager profiles = ViewModelConfig.profiles();
-    private final NanoVGRenderer renderer = new NanoVGRenderer();
-    private final List<NanoPaintable> painted = new ArrayList<>();
+    private final List<EditorPaintable> painted = new ArrayList<>();
     private final List<SliderRow> sliders = new ArrayList<>();
 
     private EditorLayout layout;
@@ -94,7 +93,7 @@ public final class ViewmodelConfigScreen extends Screen {
         sliders.add(new SliderRow(option, slider, sliderX, y - 4, card.right()));
     }
 
-    private <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry & NanoPaintable> T add(T widget) {
+    private <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry & EditorPaintable> T add(T widget) {
         addRenderableWidget(widget);
         painted.add(widget);
         return widget;
@@ -106,7 +105,7 @@ public final class ViewmodelConfigScreen extends Screen {
     }
 
     private void createProfile() {
-        minecraft.setScreen(new ProfileNameScreen(this, Component.literal("Create profile"), "", name -> {
+        minecraft.gui.setScreen(new ProfileNameScreen(this, Component.literal("Create profile"), "", name -> {
             if (name.isBlank()) return Component.literal("Name cannot be empty");
             var created = profiles.create(name);
             setStatus(Component.literal("Created " + created.name()));
@@ -116,7 +115,7 @@ public final class ViewmodelConfigScreen extends Screen {
     }
 
     private void renameProfile() {
-        minecraft.setScreen(new ProfileNameScreen(this, Component.literal("Rename profile"), profiles.getActiveProfile().name(), name -> {
+        minecraft.gui.setScreen(new ProfileNameScreen(this, Component.literal("Rename profile"), profiles.getActiveProfile().name(), name -> {
             if (name.isBlank()) return Component.literal("Name cannot be empty");
             if (!profiles.renameActive(name)) return Component.literal("Name already exists");
             setStatus(Component.literal("Renamed to " + profiles.getActiveProfile().name()));
@@ -159,25 +158,24 @@ public final class ViewmodelConfigScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         super.extractRenderState(context, mouseX, mouseY, delta);
-    }
-
-    public void renderNanoLayer() {
-        renderer.render(canvas -> {
-            canvas.roundedRect(0, 0, width, height, 0, UiTheme.BACKDROP);
-            canvas.panel(layout.profiles());
-            canvas.panel(layout.editor());
-            painted.forEach(widget -> widget.paint(canvas));
-            if (dropdown.isOpen()) dropdown.paintOverlay(canvas);
-        });
-        NativeTextRenderer text = new NativeTextRenderer();
-        for (NanoPaintable widget : painted) {
+        context.nextStratum();
+        GuiCanvas canvas = new GuiCanvas(context);
+        canvas.roundedRect(0, 0, width, height, 0, UiTheme.BACKDROP);
+        canvas.panel(layout.profiles());
+        canvas.panel(layout.editor());
+        painted.forEach(widget -> widget.paint(canvas));
+        NativeTextRenderer text = new NativeTextRenderer(context);
+        for (EditorPaintable widget : painted) {
             if (dropdown.isOpen() && widget instanceof UiButton button
                 && button.getY() < layout.profiles().bottom()) continue;
             widget.paintText(text);
         }
         drawLabels(text);
-        if (dropdown.isOpen()) dropdown.paintOverlayText(text);
-        text.flush();
+        if (dropdown.isOpen()) {
+            context.nextStratum();
+            dropdown.paintOverlay(canvas);
+            dropdown.paintOverlayText(text);
+        }
     }
 
     private void drawLabels(NativeTextRenderer canvas) {
@@ -204,8 +202,8 @@ public final class ViewmodelConfigScreen extends Screen {
     }
 
     @Override public void tick() { super.tick(); if (statusTicks > 0) statusTicks--; }
-    @Override public void onClose() { minecraft.setScreen(parent); }
-    @Override public void removed() { ViewModelConfig.save(); renderer.close(); }
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
+    @Override public void removed() { ViewModelConfig.save(); }
 
     private record SliderRow(ViewModelOption option, UiSlider slider, int labelX, int labelY, int valueRight) {}
 }

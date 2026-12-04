@@ -9,7 +9,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-final class ProfileDropdown extends AbstractWidget implements NanoPaintable {
+final class ProfileDropdown extends AbstractWidget implements EditorPaintable {
     private static final int MAX_VISIBLE = 5;
     private final List<String> entries;
     private final IntConsumer selected;
@@ -25,14 +25,14 @@ final class ProfileDropdown extends AbstractWidget implements NanoPaintable {
     }
 
     @Override
-    public void paint(NanoVGRenderer.Canvas canvas) {
+    public void paint(GuiCanvas canvas) {
         canvas.roundedRect(getX(), getY(), getWidth(), getHeight(), UiTheme.CONTROL_RADIUS, UiTheme.CONTROL_BORDER);
         canvas.roundedRect(getX() + 1, getY() + 1, getWidth() - 2, getHeight() - 2,
             UiTheme.CONTROL_RADIUS - 1, isHovered() ? UiTheme.SURFACE_HOVER : UiTheme.SURFACE);
         canvas.chevron(getX() + getWidth() - 15, getY() + getHeight() / 2f, 6, open, UiTheme.ACCENT);
     }
 
-    void paintOverlay(NanoVGRenderer.Canvas canvas) {
+    void paintOverlay(GuiCanvas canvas) {
         if (!open) return;
         int visible = Math.min(MAX_VISIBLE, entries.size());
         int overlayY = getY() + getHeight() + 2;
@@ -65,11 +65,11 @@ final class ProfileDropdown extends AbstractWidget implements NanoPaintable {
 
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        // Rendered by NanoVG in the final overlay pass.
+        // Drawn by the editor during GUI extraction.
     }
 
     void extractOverlayText(GuiGraphicsExtractor context) {
-        // Rendered by NanoVG in the final overlay pass.
+        // Drawn by the editor during GUI extraction.
     }
 
     private void drawEntry(GuiGraphicsExtractor context, int y, int index) {

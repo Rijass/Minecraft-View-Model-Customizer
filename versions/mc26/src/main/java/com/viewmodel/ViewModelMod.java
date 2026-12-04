@@ -39,6 +39,6 @@ public final class ViewModelMod implements ClientModInitializer {
         if (client == null || client.player == null) {
             return;
         }
-        client.setScreen(new ViewmodelConfigScreen(client.screen));
+        client.gui.setScreen(new ViewmodelConfigScreen(client.gui.screen()));
     }
 }

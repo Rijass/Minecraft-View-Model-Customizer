@@ -8,7 +8,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-final class UiToggle extends AbstractWidget implements NanoPaintable {
+final class UiToggle extends AbstractWidget implements EditorPaintable {
     private static final int SWITCH_WIDTH = 28;
     private static final int SWITCH_HEIGHT = 10;
     private static final int KNOB_SIZE = 12;
@@ -24,7 +24,7 @@ final class UiToggle extends AbstractWidget implements NanoPaintable {
     }
 
     @Override
-    public void paint(NanoVGRenderer.Canvas canvas) {
+    public void paint(GuiCanvas canvas) {
         int switchX = getX() + getWidth() - SWITCH_WIDTH;
         int trackColor = value ? UiTheme.ACCENT : 0xFF343435;
         canvas.roundedRect(switchX, getY(), SWITCH_WIDTH, SWITCH_HEIGHT, SWITCH_HEIGHT / 2f, trackColor);
@@ -39,7 +39,7 @@ final class UiToggle extends AbstractWidget implements NanoPaintable {
 
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        // Rendered by NanoVG in the final overlay pass.
+        // Drawn by the editor during GUI extraction.
     }
 
     @Override public void onClick(MouseButtonEvent click, boolean doubled) { value = !value; changed.accept(value); }

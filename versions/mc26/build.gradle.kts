@@ -1,12 +1,12 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15.5"
+    id("net.fabricmc.fabric-loom") version "1.17.21"
 }
 
 version = project.property("mod_version") as String
 group = project.property("maven_group") as String
 
 base {
-    archivesName.set("${project.property("archives_base_name")}-mc26.1.2")
+    archivesName.set("${project.property("archives_base_name")}-mc${project.property("minecraft_version")}")
 }
 
 repositories {
@@ -20,21 +20,9 @@ sourceSets.main {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:26.1.2")
-    implementation("net.fabricmc:fabric-loader:0.19.3")
-    implementation("net.fabricmc.fabric-api:fabric-api:0.154.2+26.1.2")
-
-    val lwjglVersion = "3.3.3"
-    implementation("org.lwjgl:lwjgl-nanovg:$lwjglVersion")
-    runtimeOnly("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-windows")
-    runtimeOnly("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-linux")
-    runtimeOnly("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-macos")
-    runtimeOnly("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-macos-arm64")
-    include("org.lwjgl:lwjgl-nanovg:$lwjglVersion")
-    include("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-windows")
-    include("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-linux")
-    include("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-macos")
-    include("org.lwjgl:lwjgl-nanovg:$lwjglVersion:natives-macos-arm64")
+    minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 }
 
 tasks.processResources {
